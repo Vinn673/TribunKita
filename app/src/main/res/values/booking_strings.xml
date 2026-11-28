@@ -1,0 +1,17 @@
+<resources>
+<string name="event_details">Detail Acara</string><string name="book">Pesan Tiket</string><string name="schedule_label">Jadwal</string>
+<string name="select_seats">Pilih Kursi</string><string name="continue_checkout">Lanjut ke Checkout</string>
+<string name="pitch_indicator">Arah lapangan</string><string name="stage_indicator">Arah panggung</string>
+<string name="seat_legend">Tersedia  ·  ✓ Dipilih  ·  × Tidak tersedia</string>
+<string name="seat_plain_label">%1$s</string><string name="seat_chosen_label">%1$s\n✓</string><string name="seat_blocked_label">%1$s\n×</string>
+<string name="total_label">Total %1$s</string>
+<string name="north">Tribun Utara</string><string name="east">Tribun Timur</string><string name="south">Tribun Selatan</string><string name="west">Tribun Barat</string>
+<string name="vip">VIP</string><string name="vvip">VVIP</string>
+<string name="seat_label">%1$s%2$d</string><string name="seat_state">%1$s\n%2$s</string>
+<string name="available">Tersedia</string><string name="selected">Dipilih</string><string name="unavailable">Tidak tersedia</string>
+<string name="selection_summary">%1$s · Kursi dipilih %2$d</string><string name="seats_changed">Sebagian kursi sudah tidak tersedia. Silakan pilih kembali.</string>
+<string name="checkout">Checkout</string><string name="confirm_payment">Konfirmasi Pembayaran Simulasi</string>
+<string name="hold_label">Sisa waktu reservasi</string>
+<string name="section_label">Tribun</string><string name="seat_list_label">Kursi</string>
+<string name="time_remaining">%1$s</string><string name="expired">Reservasi kedaluwarsa</string>
+</resources>

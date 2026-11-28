@@ -1,0 +1,16 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/space_8" android:minHeight="64dp"
+    android:padding="@dimen/space_12" android:gravity="center_vertical"
+    android:clickable="true" android:focusable="true"
+    android:background="@drawable/stadium_section_panel" android:foreground="?attr/selectableItemBackground">
+    <View android:id="@+id/categoryDot" android:layout_width="12dp" android:layout_height="12dp"
+        android:background="@drawable/stadium_category_dot" android:importantForAccessibility="no"/>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:layout_marginStart="@dimen/space_12" android:orientation="vertical">
+        <TextView android:id="@+id/name" style="@style/TextAppearance.BookTicket.Title"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/stadium_text"/>
+        <TextView android:id="@+id/availability" style="@style/TextAppearance.BookTicket.Meta"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/stadium_muted"/>
+    </LinearLayout>
+</LinearLayout>

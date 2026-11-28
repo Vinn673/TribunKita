@@ -1,0 +1,153 @@
+BOOKTICKET — ANDROID APPLICATION DESIGN DOCUMENT
+================================================
+
+1. PROJECT OVERVIEW
+
+BookTicket is an Android prototype for booking tickets to matches and
+concerts at Gelora Bung Karno Main Stadium (GBK). Users can explore the
+stadium in 3D, select a seating section and seats, complete a simulated
+checkout, and reopen their e-tickets. They can also find the stadium and
+get directions to it.
+
+Feature and booking flow reference
+https://github.com/ezramathias14-web/gbk-arena-experience/tree/1335460
+
+Current status — The Android project uses Java and XML layouts and currently
+contains the starter MainActivity. The screens, components, and test
+scenarios below describe the planned implementation.
+
+2. USER FLOW
+
+Event List → Event Details → Select a Section in the 3D Viewer or List
+→ Select Seats → Simulated Checkout → E-Ticket → My Tickets
+
+Event Details links to the GBK Location screen. The home screen menu opens
+My Tickets, GBK Location, and Settings.
+
+3. ANDROID REQUIREMENTS
+
+3.1 Multiple Activities
+
+  MainActivity          Event list and main navigation.
+  EventDetailActivity   Event details, schedule, price, and booking button.
+  StadiumActivity       GBK 3D viewer and section selection.
+  SeatSelectionActivity Seat grid and selection summary.
+  CheckoutActivity      Order summary, reservation countdown, and confirmation.
+  TicketActivity        E-ticket details with a booking code and QR code.
+  MyTicketsActivity     List of saved tickets.
+  VenueActivity         GBK location, estimated distance, and directions.
+  SettingsActivity      App theme preferences.
+
+  Internal navigation uses explicit intents. Each destination receives the
+  event ID, section ID, or booking code it needs. The Back button follows
+  the Android activity back stack. Successful checkout opens the new ticket
+  and finishes CheckoutActivity.
+
+3.2 Activity Lifecycle
+
+  onCreate() loads the layout, sets up adapters where needed, and retrieves
+  data by ID. onSaveInstanceState() saves temporary state such as the IDs
+  of seats selected before checkout. When the activity is recreated, it
+  restores the selection and rechecks seat availability.
+
+  StadiumActivity calls onResume() and onPause() on the WebView at the
+  corresponding activity lifecycle events. The 3D viewer also pauses and
+  resumes its animation loop as the screen becomes inactive or active.
+  StadiumActivity releases the WebView when the activity is destroyed.
+
+  CheckoutActivity binds to the service in onStart() and unbinds in onStop().
+  On return, the countdown uses the saved reservation expiration time,
+  including after device rotation or a return from the background.
+
+3.3 User Interface
+
+  Native screens use XML layouts and Material components. Event cards show
+  the poster, name, schedule, and starting price. The seat grid uses color
+  and labels to distinguish available, selected, and unavailable seats.
+  Checkout shows the event, section, seats, total, and remaining hold time.
+
+  StadiumActivity uses a WebView to display the stadium model generated in
+  Three.js. Users can drag to rotate, pinch to zoom, and tap a section.
+  Selecting a section passes its ID to the native seat selection screen.
+  A section list remains available if the 3D viewer fails to load. Touch
+  gestures and animation performance need testing on Android devices.
+
+3.4 RecyclerView and Adapter
+
+  EventAdapter   Displays event cards and opens the selected event.
+  SeatAdapter    Displays seats in a GridLayoutManager and updates each
+                 seat's selection state.
+  TicketAdapter  Displays ticket history and opens the selected ticket.
+
+  Each adapter binds data to a ViewHolder and reports item taps to the
+  activity through a callback with the selected item's ID.
+
+3.5 Menu, Themes, and Settings
+
+  An XML menu resource defines the toolbar items My Tickets, GBK Location,
+  and Settings. SettingsActivity offers Light, Dark, and Follow System.
+  The app applies the preference through a DayNight theme and saves it
+  across app restarts.
+
+3.6 Data Persistence
+
+  Room stores demo events, stadium sections, seats, reservations, and tickets
+  on the device. Each reservation records its seat IDs, status, and expiration
+  time (expiresAt). A database transaction checks the reservation status and
+  expiration time, marks the reservation complete, and creates the ticket.
+  Repeating confirmation opens the existing ticket for that reservation.
+  My Tickets loads saved tickets from the database. SharedPreferences
+  stores the selected theme.
+
+3.7 Services
+
+  BookingTimerService is a local Android bound service declared as an
+  internal component in AndroidManifest.xml. It calculates the remaining time
+  from expiresAt and sends updates while CheckoutActivity is bound to it.
+
+  The demo places a 10-minute hold on seats when the user taps Continue to
+  Checkout. The app checks expiresAt when checkout reopens and when the user
+  attempts to confirm. Once the hold expires, confirmation is disabled and
+  the seats become available again. The seat grid checks for expired holds
+  before displaying availability. The saved expiration time lets checkout
+  resume the countdown when the service binds again.
+
+3.8 Location-Based Service
+
+  VenueActivity displays the location of GBK Main Stadium. When the user
+  taps Use My Location, the app requests permission to access location
+  while in use and retrieves the device's position. It calculates the
+  approximate straight-line distance to GBK. Android's approximate
+  location is sufficient for this feature. Get Directions opens a maps app
+  or browser with GBK as the destination. The stadium location and directions
+  remain available if permission is denied or the device position is unavailable.
+
+4. PROTOTYPE SCOPE
+
+  Event data and seat inventory are for demonstration and are stored locally.
+  Checkout simulates payment. The QR code represents a demo ticket code.
+  The 3D stadium helps users get oriented and select a seating section.
+  Shared seat inventory across devices, a payment gateway, and ticket
+  validation at the gate would require a backend for real-world use.
+
+5. TEST AND DEMONSTRATION SCENARIOS
+
+  1. Open an event from the list, continue to the stadium viewer, and tap
+     Back. Check that the previous screen reappears.
+  2. Select seats and rotate the device. Check that seats still available
+     remain selected. Open checkout, switch to another app, then return and
+     verify that the countdown reflects the elapsed time.
+  3. Rotate and zoom the 3D stadium, then tap a section. Check that the seat
+     grid matches the selected section. Repeat via the section list when
+     the 3D viewer fails to load.
+  4. Check the event, seat, and ticket RecyclerViews. Verify that item taps
+     open the correct details and that the seat grid shows the latest status.
+  5. Open Settings from the menu, change the theme, and restart the app.
+     Check that the app still uses the selected theme.
+  6. Complete a simulated checkout, restart the app, and open My Tickets.
+     Check that the e-ticket, booking code, and QR code are still available.
+  7. Let the seat hold expire. Check that the countdown stops, confirmation
+     is disabled, and the seats can be selected for a new reservation.
+  8. Test with location access granted and denied. Check that the distance
+     appears when the device position is available and that Get Directions
+     opens GBK in both cases.

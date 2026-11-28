@@ -1,0 +1,14 @@
+<resources>
+    <color name="surface">#080D19</color>
+    <color name="panel">#111B2D</color>
+    <color name="on_surface">#FFF8EF</color>
+    <color name="muted">#AAB9D4</color>
+    <color name="brand_accent">#C5253D</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="highlight">#9EC4FF</color>
+    <color name="line">#2C3B55</color>
+    <color name="disabled_fill">#252E40</color>
+    <color name="disabled_text">#B1BED4</color>
+    <color name="urgent">#FF8D9D</color>
+
+</resources>

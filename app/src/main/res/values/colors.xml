@@ -1,0 +1,35 @@
+<resources>
+    <color name="surface">#F7F4EF</color>
+    <color name="panel">#FFFFFF</color>
+    <color name="on_surface">#111B2D</color>
+    <color name="muted">#485574</color>
+    <color name="brand_accent">#AC1931</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="highlight">#174EAA</color>
+    <color name="line">#D3DCEA</color>
+    <color name="disabled_fill">#E6EAF1</color>
+    <color name="disabled_text">#586079</color>
+    <color name="urgent">#A2142B</color>
+    <color name="poster_ink">#10192B</color>
+    <color name="poster_red">#A71932</color>
+    <color name="poster_cream">#FFF8EF</color>
+    <color name="poster_shadow">#5C1428</color>
+    <color name="poster_scrim">#F0080D19</color>
+    <color name="poster_clear">#00080D19</color>
+    <color name="paper">#FFF8EF</color>
+    <color name="paper_ink">#121A2B</color>
+    <color name="paper_line">#AAB3C2</color>
+    <color name="paid_text">#135637</color>
+    <color name="paid_fill">#DCF1E2</color>
+    <color name="stadium_navy">#060A16</color>
+    <color name="stadium_panel">#111B2D</color>
+    <color name="stadium_line">#34446A</color>
+    <color name="stadium_text">#FFF8EF</color>
+    <color name="stadium_muted">#AAB9D4</color>
+    <color name="category_north">#EB5757</color>
+    <color name="category_east">#27AE60</color>
+    <color name="category_south">#9B51E0</color>
+    <color name="category_west">#2F80ED</color>
+    <color name="category_vip">#F2C94C</color>
+    <color name="category_vvip">#D4AF37</color>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+    <string name="ticket">E-Tiket</string>
+    <string name="booking_code">Kode pemesanan</string>
+    <string name="ticket_paid">Sudah dibayar</string>
+    <string name="view_my_tickets">Lihat Tiket Saya</string>
+    <string name="no_tickets">Belum ada tiket</string>
+    <string name="no_tickets_body">Tiket akan muncul di sini setelah pemesanan selesai.</string>
+    <string name="ticket_details">%1$s\nTribun: %2$s\nKursi: %3$s\nTotal: %4$s</string>
+    <string name="qr_description">Kode QR tiket</string>
+    <string name="qr_error">Kode QR tiket tidak dapat dibuat.</string>
+</resources>

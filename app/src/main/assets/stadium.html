@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="stadium.css">
+</head><body>
+<div id="scene" aria-label="Interactive GBK stadium"></div>
+<div id="controls" aria-label="Stadium controls">
+    <div class="row">
+        <button data-view="isometric" aria-pressed="true">Isometric</button>
+        <button data-view="aerial" aria-pressed="false">Aerial</button>
+        <button data-view="sideline" aria-pressed="false">Sideline</button>
+        <button data-view="goal" aria-pressed="false">Behind Goal</button>
+    </div>
+    <div class="row">
+        <button id="zoom-in" aria-label="Zoom in">+</button>
+        <button id="zoom-out" aria-label="Zoom out">−</button>
+        <button id="reset">Reset</button>
+        <button id="roof" aria-pressed="true">Roof</button>
+        <button id="colors" aria-pressed="false">Category colors</button>
+    </div>
+</div>
+<script src="three.min.js"></script><script src="stadium-layout.js"></script><script src="stadium.js"></script>
+</body></html>

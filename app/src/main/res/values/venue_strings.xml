@@ -1,0 +1,9 @@
+<resources>
+<string name="venue_address">Jakarta, Indonesia\n−6.2183, 106.8018</string>
+<string name="use_location">Gunakan Lokasi Saya</string><string name="directions">Petunjuk Arah</string>
+<string name="location_unavailable">Lokasi kamu belum tersedia. Petunjuk arah ke GBK tetap bisa dibuka.</string>
+<string name="location_denied">Izin lokasi ditolak. Petunjuk arah ke GBK tetap bisa dibuka.</string>
+<string name="finding_location">Mencari lokasi kamu…</string><string name="distance">Sekitar %1$s km dalam garis lurus.</string>
+<string name="no_maps">Aplikasi peta tidak tersedia.</string><string name="distance_label">Jarak ke GBK</string>
+<string name="distance_prompt">Gunakan lokasi kamu untuk melihat perkiraan jarak.</string>
+</resources>

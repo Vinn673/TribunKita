@@ -1,0 +1,100 @@
+package com.example.bookticket.ui;
+import android.annotation.SuppressLint;
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.View;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import com.example.bookticket.R;
+import com.example.bookticket.data.BookingStore;
+import com.example.bookticket.data.SectionAvailability;
+import androidx.core.view.WindowCompat;
+import com.example.bookticket.databinding.ActivityStadiumBinding;
+import java.util.List;
+
+public class StadiumActivity extends AppCompatActivity {
+    private ActivityStadiumBinding binding;
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private boolean ready, failed, opening;
+    private int eventId;
+    private SectionAdapter sectionAdapter;
+    private final Runnable timeout = () -> { if (!ready) showFailure(); };
+    @SuppressLint({"SetJavaScriptEnabled", "ClickableViewAccessibility"})
+    @Override protected void onCreate(Bundle state) {
+        super.onCreate(state); binding = ActivityStadiumBinding.inflate(getLayoutInflater()); setContentView(binding.getRoot());
+        eventId = getIntent().getIntExtra("eventId", -1);
+        if (eventId < 1) { finish(); return; }
+        binding.toolbar.setNavigationIcon(R.drawable.ic_back);
+        binding.toolbar.setNavigationContentDescription(R.string.back);
+        binding.toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
+        WindowCompat.getInsetsController(getWindow(), binding.getRoot()).setAppearanceLightStatusBars(false);
+        WindowCompat.getInsetsController(getWindow(), binding.getRoot()).setAppearanceLightNavigationBars(false);
+        sectionAdapter = new SectionAdapter(this::openSection);
+        binding.sections.setLayoutManager(new LinearLayoutManager(this));
+        binding.sections.setAdapter(sectionAdapter);
+        WebView view = binding.viewer;
+        view.setOnTouchListener((touched, event) -> {
+            int action = event.getActionMasked();
+            touched.getParent().requestDisallowInterceptTouchEvent(
+                    action != android.view.MotionEvent.ACTION_UP && action != android.view.MotionEvent.ACTION_CANCEL);
+            return false;
+        });
+        view.getSettings().setJavaScriptEnabled(true);
+        view.getSettings().setAllowContentAccess(false);
+        view.getSettings().setAllowFileAccess(false);
+        view.getSettings().setAllowFileAccessFromFileURLs(false);
+        view.getSettings().setAllowUniversalAccessFromFileURLs(false);
+        view.addJavascriptInterface(new Bridge(), "Android");
+        view.setWebViewClient(new WebViewClient() {
+            @Override public void onReceivedError(WebView v, WebResourceRequest request, WebResourceError error) {
+                if (request.isForMainFrame()) showFailure();
+            }
+            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest request) { return true; }
+        });
+        handler.postDelayed(timeout, 10000);
+        view.loadUrl("file:///android_asset/stadium.html");
+    }
+    @Override protected void onStart() {
+        super.onStart();
+        if (sectionAdapter == null) return;
+        BookingStore.IO.execute(() -> {
+            BookingStore store = BookingStore.get(this);
+            store.seed();
+            List<SectionAvailability> rows = store.sectionAvailability(eventId);
+            runOnUiThread(() -> {
+                if (!isFinishing() && !isDestroyed()) sectionAdapter.setSections(rows);
+            });
+        });
+    }
+    private void openSection(int section) {
+        if (opening || section < 1 || section > 6 || isFinishing() || isDestroyed()) return;
+        opening = true;
+        startActivity(new Intent(this, SeatSelectionActivity.class).putExtra("eventId", eventId).putExtra("sectionId", section));
+    }
+    private void showFailure() {
+        if (failed || isDestroyed()) return;
+        failed = true;
+        binding.status.setText(R.string.viewer_failed);
+        binding.status.setVisibility(View.VISIBLE);
+        binding.viewerFrame.setVisibility(View.GONE);
+    }
+    private class Bridge {
+        @JavascriptInterface public void viewerReady() { runOnUiThread(() -> { if (!failed && !isDestroyed()) { ready = true; handler.removeCallbacks(timeout); binding.status.setVisibility(View.GONE); } }); }
+        @JavascriptInterface public void viewerFailed() { runOnUiThread(StadiumActivity.this::showFailure); }
+        @JavascriptInterface public void selectSection(int id) { runOnUiThread(() -> { if (ready && !failed) openSection(id); }); }
+    }
+    @Override protected void onResume() { super.onResume(); opening = false; if (binding != null) { binding.viewer.onResume(); binding.viewer.evaluateJavascript("window.resumeViewer && window.resumeViewer()", null); } }
+    @Override protected void onPause() { if (binding != null) { binding.viewer.evaluateJavascript("window.pauseViewer && window.pauseViewer()", null); binding.viewer.onPause(); } super.onPause(); }
+    @Override protected void onDestroy() {
+        handler.removeCallbacksAndMessages(null);
+        if (binding != null) { binding.viewer.removeJavascriptInterface("Android"); ((android.view.ViewGroup) binding.viewer.getParent()).removeView(binding.viewer); binding.viewer.destroy(); }
+        super.onDestroy();
+    }
+}

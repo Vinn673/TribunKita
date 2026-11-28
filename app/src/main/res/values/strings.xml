@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">BookTicket</string>
+    <string name="events">Acara di GBK</string>
+    <string name="stadium_name">Stadion Utama GBK</string>
+    <string name="my_tickets">Tiket Saya</string>
+    <string name="venue">Lokasi GBK</string>
+    <string name="settings">Pengaturan</string>
+    <string name="theme">Tampilan</string>
+    <string name="follow_system">Ikuti sistem</string>
+    <string name="light">Terang</string>
+    <string name="dark">Gelap</string>
+    <string name="back">Kembali</string>
+    <string name="event_1">Jakarta Thunder vs Bandung Lions</string>
+    <string name="event_2">GBK Night Concert</string>
+    <string name="event_3">Garuda XI vs Pacific Mariners</string>
+    <string name="event_4">Year End Music Festival</string>
+    <string name="event_info">%1$s · %2$s</string>
+    <string name="price_from">Mulai %1$s</string>
+    <string name="currency">Rp %1$s</string>
+</resources>
