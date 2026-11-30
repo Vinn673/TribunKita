@@ -18,9 +18,9 @@ public interface BookingDao {
     @Query("SELECT * FROM events WHERE id = :id") Event event(int id);
     @Query("SELECT * FROM sections ORDER BY id") List<Section> sections();
     @Query("SELECT * FROM sections WHERE id = :id") Section section(int id);
-    @Query("SELECT s.id AS sectionId, e.basePrice + s.surcharge AS price, COUNT(a.id) AS remaining "
+    @Query("SELECT s.id AS sectionId, e.basePrice + s.surcharge AS price, COUNT(a.id) - COUNT(a.bookingCode) AS remaining, COUNT(a.id) AS total "
             + "FROM sections s JOIN events e ON e.id = :eventId "
-            + "LEFT JOIN seats a ON a.sectionId = s.id AND a.eventId = e.id AND a.bookingCode IS NULL "
+            + "LEFT JOIN seats a ON a.sectionId = s.id AND a.eventId = e.id "
             + "GROUP BY s.id ORDER BY s.id")
     List<SectionAvailability> sectionAvailability(int eventId);
     @Query("SELECT * FROM seats WHERE eventId = :eventId AND sectionId = :sectionId ORDER BY rowNumber, seatNumber")

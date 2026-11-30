@@ -10,7 +10,7 @@
  *    (jadi area di belakang gawang selalu North/South).
  *  - Selainnya -> sisi panjang EAST / WEST.
  *  - Tribun bawah sisi Barat dekat garis tengah -> VVIP (|z| <= 16) atau VIP (|z| <= 45).
- * Adapted from GBK Arena Experience (1335460) for the offline Android viewer.
+ * Aturan yang sama diimplementasikan di Java: StadiumZoneService (GET /api/stadium/zone).
  *
  * Proporsi mengikuti lintasan 400 m & lapangan 105 x 68 m GBK; detail arsitektur tetap pendekatan.
  */
@@ -74,7 +74,14 @@ function ovalFrame(deg, d) {
     return { x: sx * x, z: sz * z, nx: sx * nx, nz: sz * nz };
 }
 
+/** Cari parameter deg (0..90) yang memenuhi pred(titik) pertama kali bernilai true (bisection, monoton). */
+function solveQuadrant(d, pred) {
+    let lo = 0, hi = 90;
+    for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (pred(ellipsePoint(mid, d))) hi = mid; else lo = mid; }
+    return (lo + hi) / 2;
+}
 
+/** Klasifikasi geografis sebuah titik (x, y, z) menjadi kode kategori tribun. */
 function classifyPoint(x, y, z) {
     const R = ZONE_RULES;
     const endExcess = Math.abs(z) - R.halfLength;   // seberapa jauh melewati garis gawang
@@ -87,3 +94,39 @@ function classifyPoint(x, y, z) {
     }
     return 'WEST';
 }
+
+/**
+ * Sudut parametrik (0-90 derajat, kuadran pertama) tempat garis diagonal sudut lapangan
+ * memotong elips berjarak d. Dipakai denah 2D agar batas zonanya sama dengan klasifikasi.
+ */
+function cornerBoundaryAngle(d) {
+    const R = ZONE_RULES;
+    return solveQuadrant(d, p => (Math.abs(p.z) - R.halfLength) > (Math.abs(p.x) - R.halfWidth));
+}
+
+/** Sudut parametrik tempat |z| = zMax pada jarak d (untuk batas VVIP/VIP). */
+function zLimitAngle(zMax, d) {
+    return solveQuadrant(d, p => Math.abs(p.z) > zMax);
+}
+
+/** Celah antar blok tribun (tangga/vomitory), derajat. */
+const AISLE_GAP = 0.7;
+
+/** Segmen visual tribun: blok seragam +-9 derajat per tingkat (kategori ditentukan per titik, bukan per segmen). */
+const SEGMENTS = ['lower', 'upper'].flatMap(tier => {
+    const n = 40;
+    return Array.from({ length: n }, (_, i) => ({
+        tier,
+        a0: -90 + i * 360 / n + AISLE_GAP / 2,
+        a1: -90 + (i + 1) * 360 / n - AISLE_GAP / 2
+    }));
+});
+
+/** Sudut parametrik representatif tiap kategori - untuk animasi kamera. */
+const CENTER_ANGLE = { EAST: 0, SOUTH: 90, WEST: 180, VVIP: 180, VIP: 160, NORTH: 270 };
+function sectionCenterAngle(code) { return CENTER_ANGLE[code] ?? 0; }
+
+const SIDE_LABEL = {
+    VVIP: 'Barat - tengah', VIP: 'Barat - tengah', WEST: 'Barat', EAST: 'Timur', NORTH: 'Utara', SOUTH: 'Selatan'
+};
+

@@ -58,7 +58,7 @@ public class StadiumActivity extends AppCompatActivity {
             }
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest request) { return true; }
         });
-        handler.postDelayed(timeout, 10000);
+        view.setBackgroundColor(androidx.core.content.ContextCompat.getColor(this, R.color.stadium_navy));
         view.loadUrl("file:///android_asset/stadium.html");
     }
     @Override protected void onStart() {
@@ -81,17 +81,31 @@ public class StadiumActivity extends AppCompatActivity {
     private void showFailure() {
         if (failed || isDestroyed()) return;
         failed = true;
+        handler.removeCallbacks(timeout);
+        binding.viewer.evaluateJavascript("window.pauseViewer?.()", null);
         binding.status.setText(R.string.viewer_failed);
         binding.status.setVisibility(View.VISIBLE);
         binding.viewerFrame.setVisibility(View.GONE);
     }
     private class Bridge {
+        @JavascriptInterface public void fitFrame(int cssHeight, int cssWidth) {
+            runOnUiThread(() -> {
+                if (isDestroyed() || failed || cssWidth <= 0 || cssHeight <= 0) return;
+                int width = binding.viewerFrame.getWidth();
+                int height = Math.round(width * ((float) cssHeight / cssWidth));
+                android.view.ViewGroup.LayoutParams params = binding.viewerFrame.getLayoutParams();
+                if (height > 0 && params.height != height) {
+                    params.height = height;
+                    binding.viewerFrame.setLayoutParams(params);
+                }
+            });
+        }
         @JavascriptInterface public void viewerReady() { runOnUiThread(() -> { if (!failed && !isDestroyed()) { ready = true; handler.removeCallbacks(timeout); binding.status.setVisibility(View.GONE); } }); }
         @JavascriptInterface public void viewerFailed() { runOnUiThread(StadiumActivity.this::showFailure); }
         @JavascriptInterface public void selectSection(int id) { runOnUiThread(() -> { if (ready && !failed) openSection(id); }); }
     }
-    @Override protected void onResume() { super.onResume(); opening = false; if (binding != null) { binding.viewer.onResume(); binding.viewer.evaluateJavascript("window.resumeViewer && window.resumeViewer()", null); } }
-    @Override protected void onPause() { if (binding != null) { binding.viewer.evaluateJavascript("window.pauseViewer && window.pauseViewer()", null); binding.viewer.onPause(); } super.onPause(); }
+    @Override protected void onResume() { super.onResume(); opening = false; if (binding != null && !failed) { if (!ready) handler.postDelayed(timeout, 30000); binding.viewer.onResume(); binding.viewer.evaluateJavascript("window.resumeViewer && window.resumeViewer()", null); } }
+    @Override protected void onPause() { handler.removeCallbacks(timeout); if (binding != null) { binding.viewer.evaluateJavascript("window.pauseViewer && window.pauseViewer()", null); binding.viewer.onPause(); } super.onPause(); }
     @Override protected void onDestroy() {
         handler.removeCallbacksAndMessages(null);
         if (binding != null) { binding.viewer.removeJavascriptInterface("Android"); ((android.view.ViewGroup) binding.viewer.getParent()).removeView(binding.viewer); binding.viewer.destroy(); }
