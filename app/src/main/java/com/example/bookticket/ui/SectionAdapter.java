@@ -26,7 +26,7 @@ public class SectionAdapter extends RecyclerView.Adapter<SectionAdapter.Holder> 
         android.content.Context context = h.itemView.getContext();
         h.binding.name.setText(UiText.section(context, section.sectionId));
         h.binding.availability.setText(context.getString(R.string.section_availability,
-                EventText.price(context, section.price), section.remaining));
+                EventText.price(context, section.price), section.remaining, section.total));
         h.binding.categoryDot.setBackgroundTintList(ContextCompat.getColorStateList(
                 context, CATEGORY_COLORS[section.sectionId - 1]));
         h.itemView.setOnClickListener(v -> listener.onSection(section.sectionId));

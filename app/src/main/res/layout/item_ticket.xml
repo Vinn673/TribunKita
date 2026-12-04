@@ -1,5 +1,51 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginBottom="@dimen/space_16" android:background="@drawable/ticket_paper" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground"><ImageView android:id="@+id/poster" android:layout_width="match_parent" android:layout_height="64dp" android:scaleType="centerCrop" android:importantForAccessibility="no"/><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="@dimen/space_16" android:paddingTop="@dimen/space_12">
-<TextView android:id="@+id/title" style="@style/TextAppearance.BookTicket.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/paper_ink"/>
-</LinearLayout><include layout="@layout/ticket_perforation"/><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="@dimen/space_16" android:paddingBottom="@dimen/space_12">
-<TextView android:id="@+id/code" style="@style/TextAppearance.BookTicket.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/paper_ink" android:fontFamily="monospace" android:textStyle="bold" android:breakStrategy="simple"/>
-<TextView style="@style/Widget.BookTicket.PaidBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_8" android:text="@string/ticket_paid"/></LinearLayout></LinearLayout>
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_marginBottom="@dimen/space_16"
+    android:background="@drawable/ticket_paper"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground">
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:id="@+id/poster"
+        android:scaleType="centerCrop"
+        android:importantForAccessibility="no" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/space_16"
+        android:paddingTop="@dimen/space_12">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/title"
+            style="@style/TextAppearance.BookTicket.Native.Title"
+            android:textColor="@color/paper_ink" />
+    </LinearLayout>
+    <include layout="@layout/ticket_perforation" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/space_16"
+        android:paddingBottom="@dimen/space_16">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/code"
+            style="@style/TextAppearance.BookTicket.Native.Code"
+            android:textColor="@color/paper_ink"
+            android:breakStrategy="simple" />
+        <TextView
+            style="@style/Widget.BookTicket.PaidBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/ticket_paid"
+            android:layout_marginTop="@dimen/space_8" />
+    </LinearLayout>
+</LinearLayout>
