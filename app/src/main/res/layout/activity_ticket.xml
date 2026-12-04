@@ -1,11 +1,110 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:fitsSystemWindows="true">
-<com.google.android.material.appbar.MaterialToolbar style="@style/Widget.BookTicket.Toolbar" android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="wrap_content" android:title="@string/ticket"/><ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/space_16">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/ticketPaper" android:background="@drawable/ticket_paper">
-<ImageView android:id="@+id/poster" android:layout_width="match_parent" android:layout_height="108dp" android:scaleType="centerCrop" android:importantForAccessibility="no"/><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/space_16">
-<TextView android:id="@+id/title" style="@style/TextAppearance.BookTicket.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/paper_ink"/><TextView android:id="@+id/details" style="@style/TextAppearance.BookTicket.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/paper_ink" android:layout_marginTop="@dimen/space_8"/>
-</LinearLayout><include layout="@layout/ticket_perforation"/><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/space_16">
-<TextView style="@style/TextAppearance.BookTicket.Meta" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/paper_ink" android:text="@string/booking_code"/><TextView android:id="@+id/code" style="@style/TextAppearance.BookTicket.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/paper_ink" android:fontFamily="monospace" android:textStyle="bold" android:breakStrategy="simple"/><TextView style="@style/Widget.BookTicket.PaidBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_8" android:text="@string/ticket_paid" android:id="@+id/paidBadge" android:visibility="gone"/><ImageView android:id="@+id/qr" android:layout_width="match_parent" android:layout_height="232dp" android:layout_marginTop="@dimen/space_12" android:scaleType="fitCenter" android:contentDescription="@string/qr_description"/><TextView android:id="@+id/qrError" style="@style/TextAppearance.BookTicket.Meta" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/paper_ink" android:text="@string/qr_error" android:visibility="gone"/>
-</LinearLayout>
-</LinearLayout>
-<com.google.android.material.button.MaterialButton android:id="@+id/myTickets" style="@style/Widget.BookTicket.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_16" android:text="@string/view_my_tickets"/></LinearLayout></ScrollView>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true">
+    <com.google.android.material.appbar.MaterialToolbar
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/toolbar"
+        style="@style/Widget.BookTicket.NativeToolbar"
+        app:title="@string/ticket" />
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/space_16">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:id="@+id/ticketPaper"
+                android:background="@drawable/ticket_paper">
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="108dp"
+                    android:id="@+id/poster"
+                    android:scaleType="centerCrop"
+                    android:importantForAccessibility="no" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_16">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/title"
+                        style="@style/TextAppearance.BookTicket.Native.Title"
+                        android:textColor="@color/paper_ink" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/details"
+                        style="@style/TextAppearance.BookTicket.Native.Body"
+                        android:textColor="@color/paper_ink"
+                        android:layout_marginTop="@dimen/space_8" />
+                    <TextView
+                        style="@style/Widget.BookTicket.PaidBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ticket_paid"
+                        android:layout_marginTop="@dimen/space_8"
+                        android:id="@+id/paidBadge"
+                        android:visibility="gone" />
+                </LinearLayout>
+                <include layout="@layout/ticket_perforation" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_16">
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="212dp"
+                        android:id="@+id/qr"
+                        android:scaleType="fitCenter"
+                        android:contentDescription="@string/qr_description" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/qrError"
+                        style="@style/TextAppearance.BookTicket.Native.Meta"
+                        android:text="@string/qr_error"
+                        android:textColor="@color/paper_ink"
+                        android:visibility="gone" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        style="@style/TextAppearance.BookTicket.Native.Meta"
+                        android:text="@string/booking_code"
+                        android:textColor="@color/paper_ink"
+                        android:layout_marginTop="@dimen/space_12"
+                        android:gravity="center" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/code"
+                        style="@style/TextAppearance.BookTicket.Native.Code"
+                        android:textColor="@color/paper_ink"
+                        android:gravity="center"
+                        android:breakStrategy="simple" />
+                </LinearLayout>
+            </LinearLayout>
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/myTickets"
+                style="@style/Widget.BookTicket.Button.Secondary"
+                android:text="@string/view_my_tickets"
+                android:layout_marginTop="@dimen/space_16" />
+        </LinearLayout>
+    </ScrollView>
 </LinearLayout>
