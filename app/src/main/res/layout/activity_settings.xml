@@ -36,22 +36,6 @@
                 <com.google.android.material.radiobutton.MaterialRadioButton
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:id="@+id/systemTheme"
-                    style="@style/TextAppearance.BookTicket.Native.Body"
-                    android:minHeight="56dp"
-                    android:buttonTint="@color/native_radio"
-                    android:background="?attr/selectableItemBackground"
-                    android:paddingHorizontal="@dimen/space_12"
-                    android:paddingVertical="@dimen/space_8"
-                    android:text="@string/follow_system" />
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/line"
-                    android:importantForAccessibility="no" />
-                <com.google.android.material.radiobutton.MaterialRadioButton
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
                     android:id="@+id/lightTheme"
                     style="@style/TextAppearance.BookTicket.Native.Body"
                     android:minHeight="56dp"
@@ -79,4 +63,7 @@
             </RadioGroup>
         </LinearLayout>
     </ScrollView>
+    <include
+        android:id="@+id/bottomNavigation"
+        layout="@layout/bottom_navigation" />
 </LinearLayout>

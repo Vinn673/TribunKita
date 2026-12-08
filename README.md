@@ -8,9 +8,10 @@ TribunKita adalah prototipe Android untuk simulasi pemesanan tiket pertandingan 
 - **Reservasi kursi** dengan waktu checkout 10 menit. Kursi kembali tersedia saat reservasi kedaluwarsa.
 - **E-tiket dan riwayat** dengan kode QR yang dibuat di perangkat. Tiket otomatis tersimpan di **Tiket Saya** setelah pembayaran simulasi dikonfirmasi.
 - **Lokasi GBK** dengan perkiraan jarak garis lurus jika izin lokasi diberikan. Petunjuk arah dibuka di aplikasi peta atau browser.
-- **Tema Terang, Gelap, dan Ikuti Sistem** dengan preferensi yang tersimpan di perangkat.
+- **Navigasi bawah** untuk Tiket, Lokasi, Akun, dan Setelan.
+- **Tema Terang dan Gelap** di Setelan, dengan Terang sebagai pilihan bawaan.
 
-Data acara dan inventaris kursi adalah data demo yang tersimpan per perangkat. Pembayaran bersifat simulasi, dan QR berisi kode pemesanan demo.
+Pembayaran bersifat simulasi, dan QR berisi kode pemesanan demo. Pengguna masuk dengan akun email untuk mengakses katalog, stok kursi bersama, dan tiket per akun.
 
 ## Menjalankan proyek
 
@@ -22,6 +23,8 @@ cd TribunKita
 ```
 
 Buka folder `TribunKita` di Android Studio, tunggu Gradle Sync selesai, lalu pilih perangkat dan klik **Run**. Nama aplikasi pada launcher saat ini adalah **BookTicket**.
+
+Tambahkan `tribunkita.supabase.key=sb_publishable_...` ke `local.properties` di root proyek, lalu jalankan Gradle Sync. Gunakan publishable key dari proyek demo TribunKita yang sudah memiliki migrasi reservasi. Pada layar awal, pilih **Buat Akun**, masukkan alamat email dan kata sandi khusus TribunKita, lalu kembali ke **Masuk**. Jika **Confirm email** aktif di Supabase, konfirmasi alamat email dulu sebelum masuk. Untuk proyek demo yang mengizinkan masuk langsung setelah pendaftaran, nonaktifkan **Confirm email** di pengaturan provider Email.
 
 Untuk build dan pemeriksaan dari PowerShell, jalankan perintah berikut dari folder proyek.
 

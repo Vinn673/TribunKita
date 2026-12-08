@@ -69,4 +69,7 @@
             </LinearLayout>
         </LinearLayout>
     </ScrollView>
+    <include
+        android:id="@+id/bottomNavigation"
+        layout="@layout/bottom_navigation" />
 </LinearLayout>

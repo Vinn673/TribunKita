@@ -25,7 +25,6 @@ public class EventDetailActivity extends AppCompatActivity {
                 if (isFinishing() || isDestroyed()) return;
                 if (event == null) { finish(); return; }
                 binding.title.setText(EventText.title(this, event.id));
-                binding.poster.setImageResource(EventText.poster(event.id));
                 binding.schedule.setText(EventText.date(event));
                 binding.price.setText(getString(R.string.price_from, EventText.price(this, event.basePrice)));
                 binding.book.setEnabled(true);

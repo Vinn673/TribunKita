@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
+import android.widget.Toast;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -15,6 +16,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.example.bookticket.R;
 import com.example.bookticket.data.BookingStore;
 import com.example.bookticket.data.SectionAvailability;
+import com.example.bookticket.data.online.SeatUpdates;
 import androidx.core.view.WindowCompat;
 import com.example.bookticket.databinding.ActivityStadiumBinding;
 import java.util.List;
@@ -25,6 +27,8 @@ public class StadiumActivity extends AppCompatActivity {
     private boolean ready, failed, opening;
     private int eventId;
     private SectionAdapter sectionAdapter;
+    private SeatUpdates updates;
+    private boolean refreshing;
     private final Runnable timeout = () -> { if (!ready) showFailure(); };
     @SuppressLint({"SetJavaScriptEnabled", "ClickableViewAccessibility"})
     @Override protected void onCreate(Bundle state) {
@@ -37,6 +41,7 @@ public class StadiumActivity extends AppCompatActivity {
         WindowCompat.getInsetsController(getWindow(), binding.getRoot()).setAppearanceLightStatusBars(false);
         WindowCompat.getInsetsController(getWindow(), binding.getRoot()).setAppearanceLightNavigationBars(false);
         sectionAdapter = new SectionAdapter(this::openSection);
+        updates = new SeatUpdates(eventId, this::refreshSections);
         binding.sections.setLayoutManager(new LinearLayoutManager(this));
         binding.sections.setAdapter(sectionAdapter);
         WebView view = binding.viewer;
@@ -48,6 +53,7 @@ public class StadiumActivity extends AppCompatActivity {
         });
         view.getSettings().setJavaScriptEnabled(true);
         view.getSettings().setAllowContentAccess(false);
+        view.getSettings().setBlockNetworkLoads(true);
         view.getSettings().setAllowFileAccess(false);
         view.getSettings().setAllowFileAccessFromFileURLs(false);
         view.getSettings().setAllowUniversalAccessFromFileURLs(false);
@@ -64,13 +70,35 @@ public class StadiumActivity extends AppCompatActivity {
     @Override protected void onStart() {
         super.onStart();
         if (sectionAdapter == null) return;
+        refreshSections();
+        updates.start();
+    }
+
+    @Override protected void onStop() {
+        if (updates != null) updates.stop();
+        super.onStop();
+    }
+
+    private void refreshSections() {
+        if (refreshing || isFinishing() || isDestroyed()) return;
+        refreshing = true;
         BookingStore.IO.execute(() -> {
-            BookingStore store = BookingStore.get(this);
-            store.seed();
-            List<SectionAvailability> rows = store.sectionAvailability(eventId);
-            runOnUiThread(() -> {
-                if (!isFinishing() && !isDestroyed()) sectionAdapter.setSections(rows);
-            });
+            try {
+                BookingStore store = BookingStore.get(this);
+                store.seed();
+                List<SectionAvailability> rows = store.sectionAvailability(eventId);
+                runOnUiThread(() -> {
+                    refreshing = false;
+                    if (!isFinishing() && !isDestroyed()) sectionAdapter.setSections(rows);
+                });
+            } catch (RuntimeException failure) {
+                runOnUiThread(() -> {
+                    refreshing = false;
+                    if (!isFinishing() && !isDestroyed()) {
+                        Toast.makeText(this, R.string.online_error, Toast.LENGTH_SHORT).show();
+                    }
+                });
+            }
         });
     }
     private void openSection(int section) {

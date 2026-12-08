@@ -1,0 +1,58 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/line"
+        android:importantForAccessibility="no" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/panel"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/space_4">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/navTickets"
+            style="@style/Widget.BookTicket.NavigationButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/nav_tickets"
+            app:icon="@drawable/ic_nav_ticket" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/navLocation"
+            style="@style/Widget.BookTicket.NavigationButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/nav_location"
+            app:icon="@drawable/ic_nav_location" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/navAccount"
+            style="@style/Widget.BookTicket.NavigationButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/account"
+            app:icon="@drawable/ic_nav_account" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/navSettings"
+            style="@style/Widget.BookTicket.NavigationButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/nav_settings"
+            app:icon="@drawable/ic_nav_settings" />
+    </LinearLayout>
+</LinearLayout>

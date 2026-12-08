@@ -1,0 +1,22 @@
+<resources>
+    <string name="account">Akun</string>
+    <string name="sign_in">Masuk</string>
+    <string name="sign_up">Buat Akun</string>
+    <string name="have_account">Sudah punya akun? Masuk</string>
+    <string name="sign_out">Keluar dari akun</string>
+    <string name="account_email">Email</string>
+    <string name="account_password">Kata sandi</string>
+    <string name="account_confirm_password">Ulangi kata sandi</string>
+    <string name="account_invalid_fields">Masukkan email dan kata sandi.</string>
+    <string name="account_password_mismatch">Kedua kata sandi harus sama.</string>
+    <string name="account_weak_password">Kata sandi belum memenuhi syarat. Coba kata sandi yang lebih panjang.</string>
+    <string name="account_email_exists">Email ini sudah terdaftar. Silakan masuk.</string>
+    <string name="account_created">Akun berhasil dibuat. Masuk dengan email dan kata sandi yang baru kamu buat.</string>
+    <string name="account_not_configured">Konfigurasi Supabase diperlukan untuk masuk atau membuat akun.</string>
+    <string name="account_email_confirmation">Cek kotak masuk untuk konfirmasi email sebelum masuk.</string>
+    <string name="account_working">Sedang memproses…</string>
+    <string name="sign_up_failed">Pendaftaran belum berhasil. Periksa email dan kata sandi, lalu coba lagi.</string>
+    <string name="sign_in_failed">Belum bisa masuk. Periksa email, kata sandi, dan konfirmasi email.</string>
+    <string name="online_error">Data belum bisa dimuat. Periksa koneksi dan coba lagi.</string>
+    <string name="online_action_failed">Permintaan belum selesai. Periksa koneksi dan coba lagi.</string>
+</resources>

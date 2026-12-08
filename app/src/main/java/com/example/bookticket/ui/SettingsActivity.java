@@ -12,17 +12,15 @@ public class SettingsActivity extends AppCompatActivity {
         super.onCreate(state);
         ActivitySettingsBinding binding = ActivitySettingsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        NativeNavigation.bind(this, binding.bottomNavigation, R.id.navSettings);
         binding.toolbar.setNavigationIcon(R.drawable.ic_back);
         binding.toolbar.setNavigationContentDescription(R.string.back);
         binding.toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
-        int mode = getSharedPreferences(BookTicketApp.PREFS, MODE_PRIVATE)
-                .getInt(BookTicketApp.THEME, AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
-        binding.themeGroup.check(mode == AppCompatDelegate.MODE_NIGHT_YES ? R.id.darkTheme
-                : mode == AppCompatDelegate.MODE_NIGHT_NO ? R.id.lightTheme : R.id.systemTheme);
+        binding.themeGroup.check(BookTicketApp.themeMode(this) == AppCompatDelegate.MODE_NIGHT_YES
+                ? R.id.darkTheme : R.id.lightTheme);
         binding.themeGroup.setOnCheckedChangeListener((group, id) -> {
             int choice = id == R.id.darkTheme ? AppCompatDelegate.MODE_NIGHT_YES
-                    : id == R.id.lightTheme ? AppCompatDelegate.MODE_NIGHT_NO
-                    : AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM;
+                    : AppCompatDelegate.MODE_NIGHT_NO;
             getSharedPreferences(BookTicketApp.PREFS, MODE_PRIVATE).edit()
                     .putInt(BookTicketApp.THEME, choice).apply();
             AppCompatDelegate.setDefaultNightMode(choice);
