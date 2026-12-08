@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.ServiceConnection;
 import android.os.Bundle;
 import android.os.IBinder;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import com.example.bookticket.R;
@@ -16,6 +17,7 @@ import com.example.bookticket.data.Event;
 import com.example.bookticket.data.Reservation;
 import com.example.bookticket.data.Seat;
 import com.example.bookticket.data.Ticket;
+import com.example.bookticket.data.online.OnlineBooking;
 import com.example.bookticket.databinding.ActivityCheckoutBinding;
 import com.example.bookticket.service.BookingTimerService;
 import java.util.List;
@@ -45,7 +47,11 @@ public class CheckoutActivity extends AppCompatActivity {
         super.onStart();
         if (code == null) return;
         bound = bindService(new Intent(this, BookingTimerService.class), connection, Context.BIND_AUTO_CREATE);
-        BookingStore.IO.execute(() -> {
+        BookingStore.IO.execute(this::loadOrder);
+    }
+
+    private void loadOrder() {
+        try {
             BookingStore store = BookingStore.get(this);
             Reservation data = store.reservation(code);
             Ticket existing = store.ticket(code);
@@ -62,7 +68,13 @@ public class CheckoutActivity extends AppCompatActivity {
                 binding.total.setText(getString(R.string.total_label, EventText.price(this, data.total)));
                 startTimer();
             });
-        });
+        } catch (RuntimeException failure) {
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                Toast.makeText(this, R.string.online_error, Toast.LENGTH_LONG).show();
+                finish();
+            });
+        }
     }
     private void startTimer() {
         if (timer == null || reservation == null) return;
@@ -84,13 +96,26 @@ public class CheckoutActivity extends AppCompatActivity {
             urgentCountdown = urgent;
         }
         binding.confirm.setEnabled(remaining > 0 && !confirming);
-        if (remaining == 0) BookingStore.IO.execute(() -> BookingStore.get(this).reservation(code));
+        if (remaining == 0 && !OnlineBooking.configured()) {
+            BookingStore.IO.execute(() -> BookingStore.get(this).reservation(code));
+        }
     }
     private void confirm() {
         if (confirming) return;
         confirming = true; binding.confirm.setEnabled(false);
         BookingStore.IO.execute(() -> {
-            Ticket ticket = BookingStore.get(this).confirm(code);
+            Ticket ticket;
+            try {
+                ticket = BookingStore.get(this).confirm(code);
+            } catch (RuntimeException failure) {
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    confirming = false;
+                    startTimer();
+                    Toast.makeText(this, R.string.online_action_failed, Toast.LENGTH_LONG).show();
+                });
+                return;
+            }
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
                 if (ticket == null) { tick(0); return; }

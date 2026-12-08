@@ -30,7 +30,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:background="@drawable/panel"
+                android:background="@drawable/checkout_timer_panel"
                 android:padding="@dimen/space_16"
                 android:layout_marginTop="@dimen/space_16">
                 <TextView

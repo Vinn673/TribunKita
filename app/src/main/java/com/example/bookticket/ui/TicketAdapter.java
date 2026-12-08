@@ -18,7 +18,6 @@ public class TicketAdapter extends RecyclerView.Adapter<TicketAdapter.Holder> {
     @Override public void onBindViewHolder(@NonNull Holder h, int position) {
         Ticket ticket = tickets.get(position);
         h.binding.title.setText(EventText.title(h.itemView.getContext(), ticket.eventId));
-        h.binding.poster.setImageResource(EventText.poster(ticket.eventId));
         h.binding.code.setText(ticket.bookingCode);
         h.itemView.setOnClickListener(v -> listener.onTicket(ticket.bookingCode));
     }

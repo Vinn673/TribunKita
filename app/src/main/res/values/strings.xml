@@ -5,8 +5,10 @@
     <string name="my_tickets">Tiket Saya</string>
     <string name="venue">Lokasi GBK</string>
     <string name="settings">Pengaturan</string>
-    <string name="theme">Tampilan</string>
-    <string name="follow_system">Ikuti sistem</string>
+    <string name="theme">Tema aplikasi</string>
+    <string name="nav_tickets">Tiket</string>
+    <string name="nav_location">Lokasi</string>
+    <string name="nav_settings">Setelan</string>
     <string name="light">Terang</string>
     <string name="dark">Gelap</string>
     <string name="back">Kembali</string>

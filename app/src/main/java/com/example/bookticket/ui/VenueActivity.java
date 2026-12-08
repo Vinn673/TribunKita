@@ -33,6 +33,7 @@ public class VenueActivity extends AppCompatActivity {
             });
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state); binding = ActivityVenueBinding.inflate(getLayoutInflater()); setContentView(binding.getRoot());
+        NativeNavigation.bind(this, binding.bottomNavigation, R.id.navLocation);
         manager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
         binding.toolbar.setNavigationIcon(R.drawable.ic_back);
         binding.toolbar.setNavigationContentDescription(R.string.back);

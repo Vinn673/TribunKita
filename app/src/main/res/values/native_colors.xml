@@ -1,3 +1,5 @@
 <resources>
-    <color name="event_card_meta">#CCD5E5</color>
+    <color name="photo_slot">#F1F4F2</color>
+    <color name="soft_accent">#EAF6EE</color>
+    <color name="seat_outline">#76877C</color>
 </resources>

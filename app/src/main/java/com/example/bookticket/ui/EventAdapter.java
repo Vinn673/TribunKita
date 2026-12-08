@@ -25,7 +25,6 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.Holder> {
         Event event = events.get(position);
         android.content.Context context = holder.itemView.getContext();
         holder.binding.title.setText(EventText.title(context, event.id));
-        holder.binding.poster.setImageResource(EventText.poster(event.id));
         holder.binding.subtitle.setText(context.getString(R.string.event_info, EventText.date(event), context.getString(R.string.stadium_name)));
         holder.binding.price.setText(context.getString(R.string.price_from, EventText.price(context, event.basePrice)));
         holder.itemView.setOnClickListener(v -> listener.onClick(event.id));
@@ -36,7 +35,6 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.Holder> {
         Holder(ItemEventBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            itemView.setClipToOutline(true);
         }
     }
 }

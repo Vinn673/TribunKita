@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="action_corner">24dp</dimen>
+    <dimen name="sheet_corner">16dp</dimen>
+</resources>

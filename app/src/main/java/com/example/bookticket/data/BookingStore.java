@@ -3,6 +3,7 @@ package com.example.bookticket.data;
 import android.content.Context;
 
 import androidx.room.Room;
+import com.example.bookticket.data.online.OnlineBooking;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -20,11 +21,13 @@ public final class BookingStore {
 
     private final BookingDatabase database;
     private final BookingDao dao;
+    private OnlineBooking online;
 
     public static synchronized BookingStore get(Context context) {
         if (instance == null) {
             instance = new BookingStore(Room.databaseBuilder(context.getApplicationContext(),
                     BookingDatabase.class, "bookticket.db").build());
+            if (OnlineBooking.configured()) instance.online = OnlineBooking.get(context);
         }
         return instance;
     }
@@ -86,16 +89,26 @@ public final class BookingStore {
         return calendar.getTimeInMillis();
     }
 
-    public List<Event> events() { return dao.events(); }
+    public List<Event> events() {
+        if (online != null) {
+            try {
+                return online.events();
+            } catch (RuntimeException ignored) {
+                // Keep the demo catalogue browsable while the network is unavailable.
+            }
+        }
+        return dao.events();
+    }
     public Event event(int id) { return dao.event(id); }
     public List<Section> sections() { return dao.sections(); }
     public Section section(int id) { return dao.section(id); }
-    public List<Ticket> tickets() { return dao.tickets(); }
-    public Ticket ticket(String code) { return dao.ticket(code); }
+    public List<Ticket> tickets() { return online == null ? dao.tickets() : online.tickets(); }
+    public Ticket ticket(String code) { return online == null ? dao.ticket(code) : online.ticket(code); }
     public boolean isConfirmed(String code) { return dao.isConfirmed(code); }
-    public List<Seat> bookedSeats(String code) { return dao.bookedSeats(code); }
+    public List<Seat> bookedSeats(String code) { return online == null ? dao.bookedSeats(code) : online.bookedSeats(code); }
 
     public List<Seat> availableGrid(int eventId, int sectionId) {
+        if (online != null) return online.availableGrid(eventId, sectionId);
         return database.runInTransaction(() -> {
             expire(System.currentTimeMillis());
             return dao.seats(eventId, sectionId);
@@ -103,6 +116,7 @@ public final class BookingStore {
     }
 
     public List<SectionAvailability> sectionAvailability(int eventId) {
+        if (online != null) return online.sectionAvailability(eventId);
         return database.runInTransaction(() -> {
             expire(System.currentTimeMillis());
             return dao.sectionAvailability(eventId);
@@ -110,6 +124,7 @@ public final class BookingStore {
     }
 
     public Reservation reservation(String code) {
+        if (online != null) return online.reservation(code);
         return database.runInTransaction(() -> {
             expire(System.currentTimeMillis());
             return dao.reservation(code);
@@ -117,9 +132,14 @@ public final class BookingStore {
     }
 
     public Reservation hold(int eventId, int sectionId, List<Long> ids) {
+        return hold(eventId, sectionId, ids, UUID.randomUUID().toString());
+    }
+
+    public Reservation hold(int eventId, int sectionId, List<Long> ids, String requestId) {
         if (ids.isEmpty() || new HashSet<>(ids).size() != ids.size()) {
             return null;
         }
+        if (online != null) return online.hold(eventId, sectionId, ids, requestId);
         try {
             return database.runInTransaction(() -> {
                 long now = System.currentTimeMillis();
@@ -153,6 +173,7 @@ public final class BookingStore {
     }
 
     public Ticket confirm(String code) {
+        if (online != null) return online.confirm(code);
         return database.runInTransaction(() -> {
             Ticket existing = dao.ticket(code);
             if (existing != null) {
@@ -174,6 +195,10 @@ public final class BookingStore {
     }
 
     public void abandon(String code) {
+        if (online != null) {
+            online.abandon(code);
+            return;
+        }
         database.runInTransaction(() -> {
             dao.abandon(code);
             dao.releaseExpired();

@@ -1,14 +1,21 @@
 <resources>
-    <color name="surface">#080D19</color>
-    <color name="panel">#111B2D</color>
-    <color name="on_surface">#FFF8EF</color>
-    <color name="muted">#AAB9D4</color>
-    <color name="brand_accent">#C5253D</color>
-    <color name="on_accent">#FFFFFF</color>
-    <color name="highlight">#9EC4FF</color>
-    <color name="line">#2C3B55</color>
-    <color name="disabled_fill">#252E40</color>
-    <color name="disabled_text">#B1BED4</color>
+    <color name="surface">#111713</color>
+    <color name="panel">#1A221D</color>
+    <color name="on_surface">#F2F7F3</color>
+    <color name="muted">#AABCB0</color>
+    <color name="brand_accent">#80DDA6</color>
+    <color name="on_accent">#082719</color>
+    <color name="highlight">#94E0B0</color>
+    <color name="line">#303F35</color>
+    <color name="disabled_fill">#2A362D</color>
+    <color name="disabled_text">#A6B8AB</color>
     <color name="urgent">#FF8D9D</color>
-
+    <color name="paper">#1A221D</color>
+    <color name="paper_ink">#F2F7F3</color>
+    <color name="paper_line">#51675A</color>
+    <color name="paid_fill">#233D2E</color>
+    <color name="paid_text">#A5E6BD</color>
+    <color name="photo_slot">#263229</color>
+    <color name="soft_accent">#203529</color>
+    <color name="seat_outline">#70857A</color>
 </resources>

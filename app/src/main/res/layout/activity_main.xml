@@ -16,8 +16,8 @@
         android:layout_height="wrap_content"
         style="@style/TextAppearance.BookTicket.Native.Display"
         android:text="@string/events"
-        android:paddingTop="@dimen/space_12"
-        android:paddingBottom="@dimen/space_16"
+        android:paddingTop="@dimen/space_16"
+        android:paddingBottom="@dimen/space_8"
         android:paddingHorizontal="@dimen/space_16" />
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/eventList"
@@ -27,4 +27,7 @@
         android:paddingHorizontal="@dimen/space_16"
         android:clipToPadding="false"
         android:paddingBottom="@dimen/space_24" />
+    <include
+        android:id="@+id/bottomNavigation"
+        layout="@layout/bottom_navigation" />
 </LinearLayout>
