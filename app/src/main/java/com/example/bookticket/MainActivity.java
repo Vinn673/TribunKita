@@ -31,6 +31,6 @@ public class MainActivity extends AppCompatActivity {
 
     @Override protected void onStart() {
         super.onStart();
-        if (!isFinishing()) AccountActivity.requireLogin(this);
+       if (!isFinishing()) AccountActivity.requireLogin(this);
     }
 }

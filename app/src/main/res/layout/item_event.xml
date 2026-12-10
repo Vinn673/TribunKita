@@ -18,7 +18,7 @@
             android:layout_width="72dp"
             android:layout_height="76dp"
             android:layout_marginEnd="@dimen/space_12"
-            android:background="@drawable/photo_placeholder"
+            android:background="@drawable/football"
             android:importantForAccessibility="no"
             android:scaleType="centerCrop" />
 

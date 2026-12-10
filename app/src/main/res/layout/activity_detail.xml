@@ -30,7 +30,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="152dp"
                     android:layout_marginBottom="@dimen/space_16"
-                    android:background="@drawable/photo_placeholder"
+                    android:background="@drawable/gbk_image1"
                     android:importantForAccessibility="no"
                     android:scaleType="centerCrop" />
 

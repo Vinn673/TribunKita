@@ -41,7 +41,7 @@
                             android:layout_width="56dp"
                             android:layout_height="56dp"
                             android:layout_marginEnd="@dimen/space_12"
-                            android:background="@drawable/photo_placeholder"
+                            android:background="@drawable/football"
                             android:scaleType="centerCrop"
                             android:importantForAccessibility="no" />
                         <TextView

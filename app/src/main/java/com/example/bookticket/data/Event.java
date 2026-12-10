@@ -2,6 +2,7 @@ package com.example.bookticket.data;
 
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
+import androidx.annotation.DrawableRes;
 
 @Entity(tableName = "events")
 public class Event {
@@ -13,5 +14,6 @@ public class Event {
         this.id = id;
         this.startsAt = startsAt;
         this.basePrice = basePrice;
+
     }
 }
