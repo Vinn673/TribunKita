@@ -67,6 +67,26 @@
                         android:layout_marginTop="@dimen/space_8"
                         android:id="@+id/paidBadge"
                         android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/chainStatus"
+                        style="@style/TextAppearance.BookTicket.Native.Meta"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_12"
+                        android:textStyle="bold"
+                        android:textColor="@color/paper_ink"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/chainHash"
+                        style="@style/TextAppearance.BookTicket.Native.Meta"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_4"
+                        android:fontFamily="monospace"
+                        android:textSize="12sp"
+                        android:textColor="@color/paper_ink"
+                        android:textIsSelectable="true"
+                        android:visibility="gone" />
                 </LinearLayout>
                 <include layout="@layout/ticket_perforation" />
                 <LinearLayout

@@ -43,6 +43,8 @@ public class TicketActivity extends AppCompatActivity {
             Event event = ticket == null ? null : store.event(ticket.eventId);
             List<Seat> seats = ticket == null ? java.util.Collections.emptyList() : store.bookedSeats(code);
             Bitmap qr = makeQr(code);
+            com.example.bookticket.data.chain.ChainStatus chain = ticket == null ? null
+                    : com.example.bookticket.data.chain.ChainLedger.get(this).sealAndVerify(ticket, confirmed);
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
                 if (ticket == null || event == null) { finish(); return; }
@@ -50,6 +52,7 @@ public class TicketActivity extends AppCompatActivity {
                 binding.paidBadge.setVisibility(confirmed ? View.VISIBLE : View.GONE);
                 binding.title.setText(EventText.title(this, event.id));
                 binding.details.setText(getString(R.string.ticket_details, EventText.date(event), UiText.section(this, ticket.sectionId), UiText.seats(this, seats), EventText.price(this, ticket.total)));
+                ChainBadge.show(binding.chainStatus, binding.chainHash, chain);
                 if (qr == null) binding.qrError.setVisibility(View.VISIBLE); else binding.qr.setImageBitmap(qr);
             });
         } catch (RuntimeException failure) {
