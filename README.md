@@ -10,6 +10,7 @@ TribunKita adalah prototipe Android untuk simulasi pemesanan tiket pertandingan 
 - **Lokasi GBK** dengan perkiraan jarak garis lurus jika izin lokasi diberikan. Petunjuk arah dibuka di aplikasi peta atau browser.
 - **Navigasi bawah** untuk Tiket, Lokasi, Akun, dan Setelan.
 - **Tema Terang dan Gelap** di Setelan, dengan Terang sebagai pilihan bawaan.
+- **Verifikasi blockchain** pada e-tiket. Setiap tiket yang sudah dibayar dicatat sebagai blok berantai (SHA-256 dan proof-of-work), dan layar E-Tiket menampilkan status **Terverifikasi blockchain** atau peringatan bila data tiket dimanipulasi.
 
 Pembayaran bersifat simulasi, dan QR berisi kode pemesanan demo. Pengguna masuk dengan akun email untuk mengakses katalog, stok kursi bersama, dan tiket per akun.
 
@@ -45,8 +46,28 @@ APK debug tersedia di `app/build/outputs/apk/debug/app-debug.apk`. Untuk menjala
 | Stadion 3D | Three.js lokal di Android WebView |
 | QR tiket | ZXing |
 | Lokasi | Izin lokasi perkiraan dan Android LocationManager |
+| Blockchain tiket | Ledger lokal SHA-256 dengan proof-of-work di database Room terpisah (`tribunchain.db`) |
 
 Rancangan awal dan skenario demo ada di [documentation.txt](documentation.txt).
+
+## Blockchain tiket (TribunChain)
+
+TribunKita menyimpan setiap tiket yang sudah dibayar ke dalam blockchain lokal di perangkat. Tujuannya agar keaslian e-tiket dapat diperiksa dan setiap perubahan data tiket dapat terdeteksi.
+
+- **Blok genesis** dibuat otomatis saat tiket pertama dicatat.
+- **Setiap blok** berisi data tiket (kode pemesanan, acara, tribun, kursi, total, waktu terbit), hash SHA-256 blok sebelumnya, nonce, dan hash blok itu sendiri.
+- **Proof-of-work** ringan: hash blok harus diawali `000`.
+- **Verifikasi** dijalankan setiap kali E-Tiket dibuka. Seluruh rantai dihitung ulang dan isi blok dicocokkan dengan data tiket saat ini.
+
+Status yang tampil di layar E-Tiket:
+
+| Status | Arti |
+| --- | --- |
+| ⛓ Terverifikasi blockchain · Blok #N | Rantai utuh dan data tiket cocok dengan bloknya |
+| ⚠ Data tiket tidak cocok dengan blockchain | Data tiket atau rantai telah diubah |
+| Tiket ini belum tercatat di blockchain | Tiket belum disegel ke dalam blok |
+
+Ledger disimpan di `tribunchain.db`, terpisah dari database pemesanan, dan kodenya ada di [`data/chain`](app/src/main/java/com/example/bookticket/data/chain). Ini adalah blockchain lokal per perangkat, bukan jaringan publik, sehingga tidak memerlukan wallet atau biaya transaksi. Uji unitnya ada di `TicketChainTest` dan ikut berjalan dengan `.\gradlew.bat testDebugUnitTest`.
 
 ## Kredit
 
