@@ -8,6 +8,7 @@
         android:theme="@style/Theme.BookTicket">
         <service android:name=".service.BookingTimerService" android:exported="false"/>
         <activity android:name=".ui.SettingsActivity" android:exported="false"/>
+        <activity android:name=".ui.ChainSimulationActivity" android:exported="false"/>
         <activity android:name=".ui.VenueActivity" android:exported="false"/>
         <activity android:name=".ui.MyTicketsActivity" android:exported="false"/>
         <activity android:name=".ui.TicketActivity" android:exported="false"/>

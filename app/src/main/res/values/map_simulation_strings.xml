@@ -1,0 +1,29 @@
+<resources>
+    <string name="map_description">Peta lokasi Stadion Utama GBK</string>
+    <string name="map_show_stadium">Pusatkan ke GBK</string>
+    <string name="map_you">Perkiraan lokasi kamu</string>
+    <string name="sim_section">Blockchain</string>
+    <string name="sim_title">Simulasi Blockchain</string>
+    <string name="sim_intro">Beli tiket contoh, lalu coba palsukan isinya. Tiket asli kamu tidak terpengaruh.</string>
+    <string name="sim_event">Acara</string>
+    <string name="sim_tribun">Tribun</string>
+    <string name="sim_seat">Kursi</string>
+    <string name="sim_buy">Bayar dan Tambang</string>
+    <string name="sim_remine_all">Tambang Ulang Semua Blok</string>
+    <string name="sim_reset">Mulai dari Awal</string>
+    <string name="sim_mining">Menambang…</string>
+    <string name="sim_mined">Blok #%1$d ditemukan setelah %2$d percobaan.\n%3$s</string>
+    <string name="sim_all_valid">✓ Semua %1$d blok valid</string>
+    <string name="sim_problems">⚠ %1$d dari %2$d blok bermasalah. Mulai dari awal untuk membeli tiket lagi.</string>
+    <string name="sim_block">Blok #%1$d</string>
+    <string name="sim_ticket">%1$s\n%2$s · Kursi %3$s\nTotal di blok: %4$s</string>
+    <string name="sim_hashes">Hash sebelumnya:\n%1$s\nNonce: %2$d\nHash:\n%3$s</string>
+    <string name="sim_forge">Palsukan Total Jadi Rp 1</string>
+    <string name="sim_remine">Tambang Ulang Blok Ini</string>
+    <string name="sim_genesis">Blok awal (genesis)</string>
+    <string name="sim_valid">⛓ Terverifikasi blockchain</string>
+    <string name="sim_bad_hash">⚠ Hash tidak cocok dengan isi blok</string>
+    <string name="sim_broken_link">⚠ Sambungan ke blok sebelumnya putus</string>
+    <string name="sim_after_broken">Tidak dipercaya: ada blok rusak sebelumnya</string>
+    <string name="sim_mismatch">⚠ Isi blok tidak cocok dengan data pemesanan</string>
+</resources>

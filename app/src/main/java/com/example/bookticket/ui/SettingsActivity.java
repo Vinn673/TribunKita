@@ -13,6 +13,8 @@ public class SettingsActivity extends AppCompatActivity {
         ActivitySettingsBinding binding = ActivitySettingsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         NativeNavigation.bind(this, binding.bottomNavigation, R.id.navSettings);
+        binding.chainSimulation.setOnClickListener(v ->
+                startActivity(new android.content.Intent(this, ChainSimulationActivity.class)));
         binding.toolbar.setNavigationIcon(R.drawable.ic_back);
         binding.toolbar.setNavigationContentDescription(R.string.back);
         binding.toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
