@@ -85,6 +85,9 @@
                     android:fontFamily="monospace"
                     android:visibility="gone" />
             </LinearLayout>
+            <include
+                android:id="@+id/antiScalping"
+                layout="@layout/panel_anti_scalping" />
             <TextView
                 android:id="@+id/verdict"
                 style="@style/TextAppearance.BookTicket.Native.Emphasis"

@@ -59,6 +59,8 @@ public class VenueActivity extends AppCompatActivity {
         stopUpdates();
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) return;
         try {
+            String fallback = fallbackProvider();
+            if (fallback != null) { findWith(fallback); return; }
             if (manager == null || !manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) { binding.status.setText(R.string.location_unavailable); return; }
             binding.status.setText(R.string.finding_location);
             Location cached = manager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
@@ -67,6 +69,24 @@ public class VenueActivity extends AppCompatActivity {
             manager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 0, 0, listener, Looper.getMainLooper());
             handler.postDelayed(timeout, 15000);
         } catch (SecurityException | IllegalArgumentException ex) { binding.status.setText(R.string.location_unavailable); }
+    }
+    /** Another source to use when network location is off, or null when none is needed or allowed. */
+    private String fallbackProvider() {
+        if (manager == null || manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) return null;
+        // Approximate-location permission only covers these providers from Android 12.
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.S) return null;
+        // GPS first: with approximate permission the fused provider itself waits for network location.
+        if (manager.isProviderEnabled(LocationManager.GPS_PROVIDER)) return LocationManager.GPS_PROVIDER;
+        return manager.isProviderEnabled(LocationManager.FUSED_PROVIDER) ? LocationManager.FUSED_PROVIDER : null;
+    }
+    @SuppressWarnings("MissingPermission")
+    private void findWith(String provider) {
+        binding.status.setText(R.string.finding_location);
+        Location cached = manager.getLastKnownLocation(provider);
+        if (cached != null && System.currentTimeMillis() - cached.getTime() < 120000) { showDistance(cached); return; }
+        listener = location -> { stopUpdates(); showDistance(location); };
+        manager.requestLocationUpdates(provider, 0, 0, listener, Looper.getMainLooper());
+        handler.postDelayed(timeout, 30000);
     }
     private void showDistance(Location location) {
         venueMap.showUser(location);

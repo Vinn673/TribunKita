@@ -65,6 +65,7 @@ public class ChainSimulationActivity extends AppCompatActivity {
         binding.toolbar.setNavigationContentDescription(R.string.back);
         binding.toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
         model = new ViewModelProvider(this).get(Model.class);
+        AntiScalpingPanel.bind(this, binding.antiScalping);
 
         List<String> events = new ArrayList<>();
         for (int id = 1; id <= 4; id++) events.add(EventText.title(this, id));
