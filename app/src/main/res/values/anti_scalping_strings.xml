@@ -1,5 +1,6 @@
 <resources>
-    <string name="scalp_title">Anti Calo</string>
+    <string name="scalp_title">Simulasi Anti Calo</string>
+    <string name="scalp_working">Memproses…</string>
     <string name="scalp_rules">1. Maksimal %1$d tiket per orang untuk satu acara.\n2. Harga jual ulang tidak boleh melebihi harga asli.\n3. Nama di gerbang harus sama dengan pemilik di blockchain.</string>
     <string name="scalp_hoard">Calo Borong 5 Tiket</string>
     <string name="scalp_markup">Calo Jual 3x Lipat</string>

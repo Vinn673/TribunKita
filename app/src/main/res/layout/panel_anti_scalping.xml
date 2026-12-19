@@ -7,17 +7,10 @@
     android:orientation="vertical"
     android:padding="@dimen/space_16">
     <TextView
-        android:id="@+id/scalpTitle"
-        style="@style/TextAppearance.BookTicket.Native.Title"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/scalp_title" />
-    <TextView
         android:id="@+id/scalpRules"
         style="@style/TextAppearance.BookTicket.Native.Meta"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_8" />
+        android:layout_height="wrap_content" />
     <com.google.android.material.button.MaterialButton
         android:id="@+id/scalpHoard"
         style="@style/Widget.BookTicket.Button.Secondary"

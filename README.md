@@ -9,8 +9,8 @@ TribunKita adalah prototipe Android untuk simulasi pemesanan tiket pertandingan 
 - **E-tiket dan riwayat** dengan kode QR yang dibuat di perangkat. Tiket otomatis tersimpan di **Tiket Saya** setelah pembayaran simulasi dikonfirmasi.
 - **Lokasi GBK** dengan perkiraan jarak garis lurus jika izin lokasi diberikan. Petunjuk arah dibuka di aplikasi peta atau browser.
 - **Peta GBK** dari OpenStreetMap di halaman Lokasi. Peta dapat digeser dan diperbesar, dan menampilkan perkiraan posisi pengguna setelah lokasi dibagikan. Peta memerlukan internet.
-- **Simulasi Blockchain** di Setelan untuk mencoba membeli tiket contoh, memalsukan blok, dan menambang ulang tanpa menyentuh tiket asli.
-- **Simulasi Anti Calo** di layar yang sama, dengan batas 2 tiket per orang, harga jual ulang maksimal harga asli, dan pencocokan nama pemilik di gerbang. Aturan ini hanya simulasi dan belum berlaku pada pemesanan asli.
+- **Simulasi Anti Calo** di Setelan, dengan batas 2 tiket per orang, harga jual ulang maksimal harga asli, dan pencocokan nama pemilik di gerbang. Aturan ini hanya simulasi dan belum berlaku pada pemesanan asli.
+- **Simulasi Penjaga Gerbang** di Setelan. Pengguna berperan sebagai penjaga: memindai QR contoh tanpa kamera, mencocokkan data blockchain dengan nama di KTP, lalu mengizinkan atau menolak pengunjung.
 - **Navigasi bawah** untuk Tiket, Lokasi, Akun, dan Setelan.
 - **Tema Terang dan Gelap** di Setelan, dengan Terang sebagai pilihan bawaan.
 - **Verifikasi blockchain** pada e-tiket. Setiap tiket yang sudah dibayar dicatat sebagai blok berantai (SHA-256 dan proof-of-work), dan layar E-Tiket menampilkan status **Terverifikasi blockchain** atau peringatan bila data tiket dimanipulasi.
