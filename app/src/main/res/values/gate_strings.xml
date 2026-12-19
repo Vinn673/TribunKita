@@ -1,0 +1,28 @@
+<resources>
+    <string name="gate_title">Simulasi Penjaga Gerbang</string>
+    <string name="gate_intro">Kamu menjaga gerbang %1$s. Scan tiket pengunjung, cocokkan dengan KTP, lalu putuskan.</string>
+    <string name="gate_progress">Pengunjung %1$d dari %2$d · Benar %3$d</string>
+    <string name="gate_id_name">Nama di KTP: %1$s</string>
+    <string name="gate_qr">Kode QR di HP pengunjung</string>
+    <string name="gate_scan">Scan Tiket</string>
+    <string name="gate_scanning">Memindai…</string>
+    <string name="gate_record">Kode: %1$s (Blok #%2$d)\nPemilik: %3$s\nAcara: %4$s\nTempat: %5$s · Kursi %6$s\nStatus: %7$s</string>
+    <string name="gate_not_found">Kode: %1$s\nTidak ditemukan di blockchain</string>
+    <string name="gate_unused">belum dipakai</string>
+    <string name="gate_used">sudah dipakai masuk (Blok #%1$d)</string>
+    <string name="gate_allow">Izinkan</string>
+    <string name="gate_deny">Tolak</string>
+    <string name="gate_right">✓ Keputusan tepat. %1$s</string>
+    <string name="gate_wrong">✗ Keputusan salah. %1$s</string>
+    <string name="gate_why_valid">Tiketnya sah. Masuknya dicatat di Blok #%1$d, jadi tiket ini tidak bisa dipakai lagi.</string>
+    <string name="gate_why_valid_denied">Tiketnya sah: nama dan acaranya cocok, dan belum dipakai.</string>
+    <string name="gate_why_unknown">Tiketnya palsu karena kodenya tidak ada di blockchain.</string>
+    <string name="gate_why_used">Tiketnya sudah dipakai masuk di Blok #%1$d.</string>
+    <string name="gate_why_event">Tiketnya untuk acara lain, yaitu %1$s.</string>
+    <string name="gate_why_owner">Tiketnya milik %1$s, bukan %2$s. Bisa jadi ini screenshot QR dari calo.</string>
+    <string name="gate_next">Pengunjung Berikutnya</string>
+    <string name="gate_see_score">Lihat Nilai</string>
+    <string name="gate_finished">Semua pengunjung sudah diperiksa</string>
+    <string name="gate_score">%1$d dari %2$d keputusan tepat</string>
+    <string name="gate_restart">Jaga Lagi</string>
+</resources>

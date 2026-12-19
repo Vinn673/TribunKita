@@ -70,9 +70,16 @@
             <com.google.android.material.button.MaterialButton
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:id="@+id/chainSimulation"
+                android:id="@+id/antiScalping"
                 style="@style/Widget.BookTicket.Button.Secondary"
-                android:text="@string/sim_title"
+                android:text="@string/scalp_title"
+                android:layout_marginTop="@dimen/space_8" />
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/gateSimulation"
+                style="@style/Widget.BookTicket.Button.Secondary"
+                android:text="@string/gate_title"
                 android:layout_marginTop="@dimen/space_8" />
         </LinearLayout>
     </ScrollView>

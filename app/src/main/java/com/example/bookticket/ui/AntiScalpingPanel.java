@@ -36,7 +36,7 @@ final class AntiScalpingPanel {
     private void on(View button, Scenario scenario) {
         button.setOnClickListener(v -> {
             setEnabled(false);
-            binding.scalpResult.setText(R.string.sim_mining);
+            binding.scalpResult.setText(R.string.scalp_working);
             new Thread(() -> {
                 AntiScalping market = new AntiScalping();
                 StringBuilder log = new StringBuilder();
