@@ -1,0 +1,58 @@
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/space_16"
+    android:background="@drawable/panel"
+    android:orientation="vertical"
+    android:padding="@dimen/space_16">
+    <TextView
+        android:id="@+id/scalpTitle"
+        style="@style/TextAppearance.BookTicket.Native.Title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/scalp_title" />
+    <TextView
+        android:id="@+id/scalpRules"
+        style="@style/TextAppearance.BookTicket.Native.Meta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_8" />
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/scalpHoard"
+        style="@style/Widget.BookTicket.Button.Secondary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_8"
+        android:text="@string/scalp_hoard" />
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/scalpMarkup"
+        style="@style/Widget.BookTicket.Button.Secondary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_8"
+        android:text="@string/scalp_markup" />
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/scalpGate"
+        style="@style/Widget.BookTicket.Button.Secondary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_8"
+        android:text="@string/scalp_gate" />
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/scalpFair"
+        style="@style/Widget.BookTicket.Button.Secondary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_8"
+        android:text="@string/scalp_fair" />
+    <TextView
+        android:id="@+id/scalpResult"
+        style="@style/TextAppearance.BookTicket.Native.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_12"
+        android:accessibilityLiveRegion="polite"
+        android:freezesText="true"
+        android:text="@string/scalp_hint" />
+</LinearLayout>

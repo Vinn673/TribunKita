@@ -1,0 +1,23 @@
+<resources>
+    <string name="scalp_title">Anti Calo</string>
+    <string name="scalp_rules">1. Maksimal %1$d tiket per orang untuk satu acara.\n2. Harga jual ulang tidak boleh melebihi harga asli.\n3. Nama di gerbang harus sama dengan pemilik di blockchain.</string>
+    <string name="scalp_hoard">Calo Borong 5 Tiket</string>
+    <string name="scalp_markup">Calo Jual 3x Lipat</string>
+    <string name="scalp_gate">Calo Jual Screenshot QR</string>
+    <string name="scalp_fair">Jual Ulang Harga Asli</string>
+    <string name="scalp_hint">Pilih skenario untuk melihat hasilnya.</string>
+    <string name="scalp_scalper">Calo</string>
+    <string name="scalp_fan">Budi</string>
+    <string name="scalp_buy">%1$s membeli tiket %2$s</string>
+    <string name="scalp_buy_nth">%1$s membeli tiket ke-%2$d</string>
+    <string name="scalp_resell">%1$s menjual tiket ke %2$s seharga %3$s</string>
+    <string name="scalp_screenshot">• %1$s mengirim screenshot QR ke %2$s di luar aplikasi</string>
+    <string name="scalp_ok">✓ %1$s (Blok #%2$d)</string>
+    <string name="scalp_rejected">✗ %1$s: DITOLAK, %2$s</string>
+    <string name="scalp_over_limit">batas %1$d tiket per orang</string>
+    <string name="scalp_overpriced">harga asli %1$s</string>
+    <string name="scalp_not_owner">bukan pemilik tiket</string>
+    <string name="scalp_enter_ok">✓ %1$s masuk stadion, namanya cocok dengan blockchain</string>
+    <string name="scalp_enter_no">✗ %1$s DITOLAK di gerbang, pemilik di blockchain: %2$s</string>
+    <string name="scalp_summary">%1$d transaksi tercatat di blockchain.</string>
+</resources>
