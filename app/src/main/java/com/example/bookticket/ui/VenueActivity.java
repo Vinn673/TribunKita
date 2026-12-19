@@ -25,6 +25,7 @@ public class VenueActivity extends AppCompatActivity {
     private ActivityVenueBinding binding;
     private LocationManager manager;
     private LocationListener listener;
+    private VenueMap venueMap;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable timeout = () -> { stopUpdates(); binding.status.setText(R.string.location_unavailable); };
     private final ActivityResultLauncher<String> permission = registerForActivityResult(
@@ -32,8 +33,11 @@ public class VenueActivity extends AppCompatActivity {
                 if (granted) findLocation(); else binding.status.setText(R.string.location_denied);
             });
     @Override protected void onCreate(Bundle state) {
+        VenueMap.configure(this);
         super.onCreate(state); binding = ActivityVenueBinding.inflate(getLayoutInflater()); setContentView(binding.getRoot());
         NativeNavigation.bind(this, binding.bottomNavigation, R.id.navLocation);
+        venueMap = new VenueMap(this, binding.map, LATITUDE, LONGITUDE);
+        binding.showStadium.setOnClickListener(v -> venueMap.showStadium());
         manager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
         binding.toolbar.setNavigationIcon(R.drawable.ic_back);
         binding.toolbar.setNavigationContentDescription(R.string.back);
@@ -65,6 +69,7 @@ public class VenueActivity extends AppCompatActivity {
         } catch (SecurityException | IllegalArgumentException ex) { binding.status.setText(R.string.location_unavailable); }
     }
     private void showDistance(Location location) {
+        venueMap.showUser(location);
         float[] result = new float[1];
         Location.distanceBetween(location.getLatitude(), location.getLongitude(), LATITUDE, LONGITUDE, result);
         NumberFormat format = NumberFormat.getNumberInstance(); format.setMaximumFractionDigits(1);

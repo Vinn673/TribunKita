@@ -61,6 +61,19 @@
                     android:paddingVertical="@dimen/space_8"
                     android:text="@string/dark" />
             </RadioGroup>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/TextAppearance.BookTicket.Native.Title"
+                android:text="@string/sim_section"
+                android:layout_marginTop="@dimen/space_24" />
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/chainSimulation"
+                style="@style/Widget.BookTicket.Button.Secondary"
+                android:text="@string/sim_title"
+                android:layout_marginTop="@dimen/space_8" />
         </LinearLayout>
     </ScrollView>
     <include

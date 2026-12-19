@@ -32,6 +32,26 @@
                 style="@style/TextAppearance.BookTicket.Native.Body"
                 android:text="@string/venue_address"
                 android:layout_marginTop="@dimen/space_8" />
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="280dp"
+                android:layout_marginTop="@dimen/space_16"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/line"
+                app:strokeWidth="1dp">
+                <org.osmdroid.views.MapView
+                    android:id="@+id/map"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/map_description" />
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/showStadium"
+                style="@style/Widget.BookTicket.Button.Secondary"
+                android:text="@string/map_show_stadium"
+                android:layout_marginTop="@dimen/space_8" />
             <com.google.android.material.button.MaterialButton
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
